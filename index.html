@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsiloed, show the output · concept by Dhruv</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Unsiloed's first screen, showing the JSON">
+<meta property="og:image" content="https://dhruvpaleja.github.io/unsiloed-by-dhruv/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#191919;--muted:#6b6b6b;--line:#e7e7e7;--pink:#fa82b9;--orange:#f39a3c;--yellow:#f2c94c;--soft:#fafafa;--green:#1f9d55;--amber:#d97706}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 Geist,Inter,system-ui,sans-serif}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+.news{background:var(--pink);color:#fff;text-align:center;font-size:13px;font-weight:500;padding:8px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px dashed #ddd}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:19px}
+.brand img{width:26px;height:26px}
+.tag{font:500 12px "Geist Mono";letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.03em;font-weight:500;text-align:center;margin:34px auto 12px;max-width:980px}
+h1 span{background:linear-gradient(transparent 62%,#fde3ef 0)}
+.gain{text-align:center;max-width:740px;margin:0 auto 30px;color:#3a3a3a;font-size:clamp(16px,1.8vw,18px)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+#miniHost{zoom:.66}#miniHost pre{min-height:0}
+@media(max-width:960px){.ba{grid-template-columns:1fr}}
+.panel{border:1px dashed #cfcfcf;position:relative;overflow:hidden;background:#fff}
+.label{position:absolute;top:10px;left:10px;z-index:5;font:500 11px "Geist Mono";letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;background:#fff;border:1px solid var(--ink)}
+.after .label{background:var(--ink);color:#fff}
+.before img{width:100%;display:block}
+.before .flag{position:absolute;right:6%;top:40%;background:var(--ink);color:#fff;font-size:12.5px;font-weight:500;padding:7px 10px;max-width:46%}
+.caption{display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:13.5px;color:var(--muted);margin:12px 0 56px}
+@media(max-width:960px){.caption{grid-template-columns:1fr}}
+.caption b{color:var(--ink);font-weight:600}
+/* demo */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:#fff}
+@media(max-width:860px){.demo{grid-template-columns:1fr}}
+.docwrap{background:repeating-linear-gradient(45deg,#f6f6f6 0 10px,#f1f1f1 10px 20px);padding:22px;display:grid;place-items:center;border-right:1px solid var(--line)}
+.doc{position:relative;width:100%;max-width:440px;background:#fffdf8;padding:22px 22px 18px;transform:rotate(-1.2deg);box-shadow:0 8px 30px rgba(0,0,0,.12);font-family:"Courier New",monospace;color:#2b2b2b;font-size:11.5px;line-height:1.45;filter:contrast(1.05)}
+.doc:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(120,100,60,.08),transparent 40%),radial-gradient(circle at 10% 90%,rgba(0,0,0,.05),transparent 30%);pointer-events:none}
+.doc h5{font:700 15px "Courier New";margin:0 0 2px;letter-spacing:.04em}
+.doc .r{display:flex;justify-content:space-between;gap:10px}
+.doc table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:11px}
+.doc td,.doc th{border-bottom:1px dotted #999;padding:3px 2px;text-align:left}
+.doc th{font-weight:700}
+.doc td.n,.doc th.n{text-align:right}
+.smudge{filter:blur(.7px);opacity:.75}
+.hl{outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s,background .15s;border-radius:2px}
+.hl.on{outline-color:var(--orange);background:rgba(243,154,60,.18)}
+.hl.on.warn{outline-color:var(--pink);background:rgba(250,130,185,.18)}
+.out{display:flex;flex-direction:column}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{font:500 12px "Geist Mono";background:none;border:0;padding:12px 16px;cursor:pointer;color:var(--muted);border-right:1px solid var(--line)}
+.tabs button.on{color:var(--ink);background:var(--soft)}
+.tabs .run{margin-left:auto;background:var(--ink);color:#fff;border:0}
+pre{margin:0;padding:16px 18px;font:12.5px/1.6 "Geist Mono",monospace;white-space:pre-wrap;flex:1;min-height:360px}
+.k{color:#7c3aed}.s{color:#0f766e}.num{color:#b45309}
+.f{cursor:pointer;border-radius:3px;padding:0 2px}
+.f:hover,.f.on{background:#fff1e3}
+.conf{font-size:11px;padding:1px 6px;border-radius:10px;margin-left:4px}
+.hi{background:#e7f6ec;color:var(--green)}.lo{background:#fde3ef;color:#be185d}
+.legend{display:flex;gap:16px;padding:10px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);flex-wrap:wrap}
+section{padding:56px 0;border-top:1px dashed #ddd}
+h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.025em;font-weight:500;margin:0 0 8px}
+.sub{color:var(--muted);max-width:680px;margin:0 0 24px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+.three div{padding:22px;border-right:1px solid var(--line)}
+.three div:last-child{border-right:0}
+.three b{display:block;font-weight:600;margin-bottom:6px}
+.three span{color:#4a4a4a;font-size:14.5px}
+.num-l{font:500 12px "Geist Mono";color:var(--orange);display:block;margin-bottom:8px}
+footer{border-top:1px dashed #ddd;padding:24px 0 40px;font-size:12.5px;color:var(--muted)}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="news">Concept for Unsiloed · made after the $7.5M seed · by Dhruv Paleja</div>
+<div class="wrap">
+<div class="top"><div class="brand"><img src="logo.png" alt="Unsiloed" style="width:116px;height:28px"></div><span class="tag">Concept · 5 Dec 2026</span></div>
+
+<h1>Your hero shows a blurry document. <span>Show the output instead.</span></h1>
+<p class="gain">Right now a visitor has to upload a file to see what Unsiloed does. I rebuilt the first screen so they watch a messy scanned invoice turn into JSON, with every field pointing back to where it came from and a confidence score.</p>
+
+<div class="ba">
+  <div class="panel before">
+    <span class="label">Today</span>
+    <img src="before.jpg" alt="unsiloed.ai today">
+    <div class="flag">Faded stack of pages. No output, no citations, no confidence.</div>
+  </div>
+  <div class="panel after">
+    <span class="label">Rebuilt</span>
+    <div style="padding:44px 16px 16px">
+      <div style="font-size:clamp(20px,2.2vw,28px);font-weight:500;letter-spacing:-.02em;line-height:1.1;margin-bottom:6px">Turn your documents into AI-ready data.</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:12px">Hover any field. See exactly where it came from.</div>
+      <div id="miniHost"></div>
+    </div>
+  </div>
+</div>
+<div class="caption">
+  <div><b>Today:</b> a clean, confident hero, but the visual is a faded document stack. Citations and confidence scores, the things that set you apart, aren't on the first screen.</div>
+  <div><b>Rebuilt:</b> the same headline, with the product doing its job right under it. Same Geist type, ink black and pink accent as unsiloed.ai.</div>
+</div>
+</div>
+
+<section>
+<div class="wrap">
+  <h2>Try it</h2>
+  <p class="sub">A sample freight invoice, scanned and slightly crooked. Click Extract, then hover a field in the JSON. The smudged PO number comes back with low confidence and gets flagged for review, the way your product routes uncertain fields.</p>
+  <div id="bigHost"></div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+  <h2>Why this first screen</h2>
+  <div class="three">
+    <div><span class="num-l">01</span><b>Five-second proof</b><span>Buyers comparing you with Reducto, LlamaParse and Textract see the output before they read a word.</span></div>
+    <div><span class="num-l">02</span><b>Your edge, on screen</b><span>Source citations and confidence scores are what enterprise reviewers ask about. Here they're the hero.</span></div>
+    <div><span class="num-l">03</span><b>"A freight charge isn't a line item"</b><span>Your own line, shown live: the freight charge lands in its own field, outside line_items.</span></div>
+  </div>
+</div>
+</section>
+
+<div class="wrap">
+<footer>Unsiloed concept by Dhruv Paleja, not affiliated with Unsiloed Inc. Unsolicited. The invoice is fictional sample data and the JSON is pre-written to show the idea; no real model runs here. "Today" is a screenshot of unsiloed.ai on 5 Dec 2026. · <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a></footer>
+</div>
+
+<template id="tpl">
+<div class="demo">
+  <div class="docwrap">
+    <div class="doc">
+      <div class="r"><div><h5 class="hl" data-f="vendor">HARBOR LINE FREIGHT</h5>2210 Dockside Ave, Oakland CA</div><div style="text-align:right"><b>INVOICE</b><br><span class="hl" data-f="invoice_number">No. HLF-48213</span></div></div>
+      <div class="r" style="margin-top:10px"><div>Bill to: <span class="hl" data-f="bill_to">Sample Retail Inc.</span></div><div>Date: <span class="hl" data-f="invoice_date">11/24/2026</span></div></div>
+      <div>PO #: <span class="hl smudge" data-f="po_number">PO-7?19</span></div>
+      <table>
+        <tr><th>Item</th><th class="n">Qty</th><th class="n">Unit</th><th class="n">Amount</th></tr>
+        <tr class="hl" data-f="li0"><td>Pallet wrap, 18in</td><td class="n">40</td><td class="n">12.50</td><td class="n">500.00</td></tr>
+        <tr class="hl" data-f="li1"><td>Corner boards</td><td class="n">200</td><td class="n">0.85</td><td class="n">170.00</td></tr>
+        <tr class="hl" data-f="li2"><td>Strapping kit</td><td class="n">6</td><td class="n">48.00</td><td class="n">288.00</td></tr>
+        <tr class="hl" data-f="freight"><td>Freight / LTL delivery</td><td class="n"></td><td class="n"></td><td class="n">145.00</td></tr>
+      </table>
+      <div class="r"><span></span><span>Subtotal 958.00</span></div>
+      <div class="r"><span></span><span class="hl" data-f="tax">Tax 8.25% 79.04</span></div>
+      <div class="r" style="font-weight:700;font-size:12.5px"><span>Net 30</span><span class="hl" data-f="total">TOTAL DUE $1,182.04</span></div>
+    </div>
+  </div>
+  <div class="out">
+    <div class="tabs"><button class="on">JSON</button><button>Markdown</button><button class="run">Extract →</button></div>
+    <pre class="code"></pre>
+    <div class="legend"><span><span class="conf hi">0.99</span> high confidence</span><span><span class="conf lo">0.41</span> sent to review</span><span>Hover a field to see its source</span></div>
+  </div>
+</div>
+</template>
+
+<script>
+const J=[
+['{',''],
+['  <span class="k">"vendor"</span>: <span class="f" data-f="vendor"><span class="s">"Harbor Line Freight"</span><span class="conf hi">0.99</span></span>,',''],
+['  <span class="k">"invoice_number"</span>: <span class="f" data-f="invoice_number"><span class="s">"HLF-48213"</span><span class="conf hi">0.99</span></span>,',''],
+['  <span class="k">"invoice_date"</span>: <span class="f" data-f="invoice_date"><span class="s">"2026-11-24"</span><span class="conf hi">0.98</span></span>,',''],
+['  <span class="k">"bill_to"</span>: <span class="f" data-f="bill_to"><span class="s">"Sample Retail Inc."</span><span class="conf hi">0.97</span></span>,',''],
+['  <span class="k">"po_number"</span>: <span class="f" data-f="po_number"><span class="s">"PO-7?19"</span><span class="conf lo">0.41 → review</span></span>,',''],
+['  <span class="k">"line_items"</span>: [',''],
+['    <span class="f" data-f="li0">{ <span class="k">"desc"</span>: <span class="s">"Pallet wrap, 18in"</span>, <span class="k">"qty"</span>: <span class="num">40</span>, <span class="k">"amount"</span>: <span class="num">500.00</span> }</span>,',''],
+['    <span class="f" data-f="li1">{ <span class="k">"desc"</span>: <span class="s">"Corner boards"</span>, <span class="k">"qty"</span>: <span class="num">200</span>, <span class="k">"amount"</span>: <span class="num">170.00</span> }</span>,',''],
+['    <span class="f" data-f="li2">{ <span class="k">"desc"</span>: <span class="s">"Strapping kit"</span>, <span class="k">"qty"</span>: <span class="num">6</span>, <span class="k">"amount"</span>: <span class="num">288.00</span> }</span>',''],
+['  ],',''],
+['  <span class="k">"freight_charge"</span>: <span class="f" data-f="freight"><span class="num">145.00</span><span class="conf hi">0.96</span></span>,',''],
+['  <span class="k">"tax"</span>: <span class="f" data-f="tax"><span class="num">79.04</span><span class="conf hi">0.97</span></span>,',''],
+['  <span class="k">"total"</span>: <span class="f" data-f="total"><span class="num">1182.04</span><span class="conf hi">0.99</span></span>,',''],
+['  <span class="k">"citations"</span>: <span class="s">"page 1, one box per field"</span>',''],
+['}','']];
+const MD='# Invoice HLF-48213\n\n**Vendor:** Harbor Line Freight  \n**Date:** 2026-11-24  \n**Bill to:** Sample Retail Inc.\n\n| Item | Qty | Unit | Amount |\n|---|---:|---:|---:|\n| Pallet wrap, 18in | 40 | 12.50 | 500.00 |\n| Corner boards | 200 | 0.85 | 170.00 |\n| Strapping kit | 6 | 48.00 | 288.00 |\n\nFreight / LTL delivery: 145.00  \nTax 8.25%: 79.04  \n**Total due: $1,182.04**';
+function mount(host,auto){
+  host.appendChild(document.getElementById('tpl').content.cloneNode(true));
+  const root=host.querySelector('.demo'),pre=root.querySelector('.code'),btns=root.querySelectorAll('.tabs button');
+  let mode='json',timer;
+  const link=()=>{pre.querySelectorAll('.f').forEach(f=>{
+    const go=on=>root.querySelectorAll(`.hl[data-f="${f.dataset.f}"]`).forEach(h=>{h.classList.toggle('on',on);h.classList.toggle('warn',on&&f.dataset.f==='po_number')});
+    f.onmouseenter=()=>{f.classList.add('on');go(true)};f.onmouseleave=()=>{f.classList.remove('on');go(false)};
+  });};
+  function run(){clearTimeout(timer);pre.innerHTML='';
+    if(mode==='md'){pre.textContent=MD;return;}
+    let i=0;const step=()=>{pre.innerHTML=J.slice(0,++i).map(x=>x[0]).join('\n');link();
+      const last=pre.querySelectorAll('.f');const f=last[last.length-1];
+      root.querySelectorAll('.hl').forEach(h=>h.classList.remove('on','warn'));
+      if(f){root.querySelectorAll(`.hl[data-f="${f.dataset.f}"]`).forEach(h=>{h.classList.add('on');if(f.dataset.f==='po_number')h.classList.add('warn')});}
+      if(i<J.length)timer=setTimeout(step,170);else root.querySelectorAll('.hl').forEach(h=>h.classList.remove('on','warn'));};
+    step();}
+  btns[0].onclick=()=>{mode='json';btns[0].classList.add('on');btns[1].classList.remove('on');run();};
+  btns[1].onclick=()=>{mode='md';btns[1].classList.add('on');btns[0].classList.remove('on');run();};
+  btns[2].onclick=run;
+  if(auto)run();else{pre.innerHTML=J.map(x=>x[0]).join('\n');link();}
+}
+mount(document.getElementById('miniHost'),false);
+mount(document.getElementById('bigHost'),true);
+</script>
+</body>
+</html>
